@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asif Newaz - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN TOKENS --- */
+        :root {
+            --font-main: 'Inter', sans-serif;
+            --bg-dark: #080808; /* Deeper black */
+            --accent-teal: #07e6c4;
+            
+            /* SOPHISTICATED GLASS TOKENS */
+            /* Subtle surface gradient for thickness */
+            --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.01) 100%);
+            /* Deep blur */
+            --glass-blur: 40px;
+            /* The "Google" touch: Inner light edges instead of thick borders */
+            --glass-edge-light: inset 1px 1px 1px rgba(255, 255, 255, 0.15), inset -1px -1px 1px rgba(0,0,0,0.2);
+            /* Deep, soft ambient shadow for elevation */
+            --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+
+            --text-white: #ffffff;
+            --text-gray: #f2f2f5;
+            --text-muted: #a1a1aa;
+        }
+
+        /* --- LAYOUT RESET --- */
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* --- DYNAMIC BACKGROUND LAYERS --- */
+        /* Layer 1: Primary Teal Glow (Top Left) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 70vw;
+            height: 70vh;
+            background: radial-gradient(circle, rgba(7, 230, 196, 0.15), transparent 60%);
+            filter: blur(80px);
+            z-index: -1;
+            animation: drift 25s infinite alternate ease-in-out;
+        }
+        /* Layer 2: Secondary Cool Tone (Bottom Right) for contrast */
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -10%;
+            right: -10%;
+            width: 60vw;
+            height: 60vh;
+            background: radial-gradient(circle, rgba(30, 60, 100, 0.12), transparent 60%);
+            filter: blur(80px);
+            z-index: -2;
+            animation: drift 30s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(5%, 5%); }
+        }
+
+        /* Main Layout Container */
+        .resume-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            margin: 60px 20px; 
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+            height: fit-content;
+            align-items: start;
+        }
+
+        /* --- SOPHISTICATED GLASS PANELS --- */
+        .glass-panel {
+            background: var(--glass-surface);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            
+            /* REMOVED THICK TEAL BORDER. Replaced with subtle definition. */
+            border: 1px solid rgba(255, 255, 255, 0.03); 
+            border-radius: 24px;
+            padding: 32px;
+            
+            /* The new lighting model: Inner edges + deep shadow */
+            box-shadow: var(--glass-edge-light), var(--glass-shadow);
+            
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Subtle hover effect for depth */
+        .glass-panel:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glass-edge-light), 0 30px 60px -12px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Typography */
+        h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 12px; color: #fff; letter-spacing: -0.02em; line-height: 1.1; }
+        /* refined dividers */
+        h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        h3 { font-size: 1.1rem; font-weight: 600; color: #fff; }
+        h4 { font-size: 0.95rem; font-weight: 500; color: var(--accent-teal); margin-bottom: 8px; }
+        h5 { font-size: 0.85rem; font-weight: 600; color: var(--text-gray); margin-top: 20px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+        p, li { font-size: 0.95rem; color: var(--text-gray); margin-bottom: 8px; leading-relaxed; }
+        ul { padding-left: 18px; margin-bottom: 24px; }
+        li::marker { color: var(--accent-teal); }
+        a { color: var(--text-white); text-decoration: none; border-bottom: 1px solid var(--accent-teal); transition: 0.2s; }
+        a:hover { color: var(--accent-teal); background: rgba(7, 230, 196, 0.1); }
+
+        /* Header */
+        .header { grid-column: 1 / -1; padding: 48px; }
+        .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
+        
+        /* Refined Role Badge - Cleaner look */
+        .role-badge { 
+            display: inline-block; 
+            background: rgba(7, 230, 196, 0.1); 
+            color: var(--accent-teal); 
+            /* Thinner, subtler border */
+            border: 1px solid rgba(7, 230, 196, 0.25); 
+            padding: 6px 16px; 
+            border-radius: 99px; 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            letter-spacing: 0.02em;
+        }
+        
+        .contact-grid { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-gray); align-items: center; }
+        .contact-item { display: flex; align-items: center; gap: 8px; }
+        .contact-item span { color: var(--accent-teal); font-size: 1.1rem; opacity: 0.8; }
+
+        /* Skills - Refined Pills */
+        .skill-container { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-pill { 
+            background: rgba(255,255,255,0.04);
+            /* Removed thick border, used subtle light catch */
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            font-size: 0.85rem; 
+            color: #e2e2e2; 
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .skill-pill:hover {
+            background: rgba(7, 230, 196, 0.1);
+            box-shadow: inset 0 0 0 1px rgba(7, 230, 196, 0.3);
+            color: var(--accent-teal);
+            transform: translateY(-1px);
+        }
+
+        /* Download Button - Cleaner */
+        .download-btn {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            color: var(--accent-teal);
+            font-family: var(--font-main);
+            font-weight: 600;
+            border: 1px solid rgba(7, 230, 196, 0.3);
+            padding: 12px 24px;
+            border-radius: 99px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+        .download-btn:hover { 
+            background: var(--accent-teal); 
+            color: #000;
+            box-shadow: 0 10px 30px -5px rgba(7, 230, 196, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- PRINT STYLES (Premium Single-Page A4 with Static Glassmorphism) --- */
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            body {
+                background: radial-gradient(ellipse at 20% 30%, rgba(7, 230, 196, 0.08) 0%, transparent 50%),
+                            radial-gradient(ellipse at 80% 70%, rgba(30, 60, 100, 0.06) 0%, transparent 50%),
+                            #050505 !important;
+                color: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                width: 100% !important;
+            }
+            body::before, body::after { display: none !important; }
+
+            /* Zero margin A4 for maximum space */
+            @page {
+                margin: 0 !important;
+                size: A4 portrait !important;
+            }
+
+            .resume-wrapper {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 10px 16px 12px 16px !important;
+                display: grid !important;
+                grid-template-columns: 230px 1fr !important;
+                gap: 10px !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* Ultra-compact header */
+            .header {
+                grid-column: 1 / -1 !important;
+                padding: 10px 14px !important;
+                margin-bottom: 0 !important;
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                border-radius: 10px !important;
+                box-shadow:
+                    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+                    inset 0 -1px 1px rgba(0, 0, 0, 0.15),
+                    0 8px 32px rgba(0, 0, 0, 0.3) !important;
+                position: relative !important;
+            }
+
+            /* Subtle inner glow for premium feel */
+            .header::before {
+                content: '' !important;
+                position: absolute !important;
+                inset: 0 !important;
+                border-radius: 10px !important;
+                background: radial-gradient(circle at 30% 40%, rgba(7, 230, 196, 0.05), transparent 60%) !important;
+                pointer-events: none !important;
+            }
+
+            .header-top {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: flex-start !important;
+                gap: 12px !important;
+                margin-bottom: 5px !important;
+            }
+
+            /* Compact contact grid - horizontal */
+            .header .contact-grid {
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 8px !important;
+                font-size: 0.66rem !important;
+            }
+
+            /* Header summary - ultra compact */
+            .header > p {
+                margin-top: 5px !important;
+                font-size: 0.72rem !important;
+                line-height: 1.35 !important;
+                color: #e0e0e0 !important;
+            }
+
+            /* Premium glassmorphic panels with static beauty */
+            .glass-panel {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                color: #ffffff !important;
+                border-radius: 10px !important;
+                padding: 10px 12px !important;
+                page-break-inside: avoid !important;
+                box-shadow:
+                    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+                    inset 0 -1px 1px rgba(0, 0, 0, 0.1),
+                    0 6px 24px rgba(0, 0, 0, 0.25) !important;
+                position: relative !important;
+            }
+
+            /* Sidebar gets subtle teal accent */
+            .sidebar {
+                background: linear-gradient(135deg, rgba(7, 230, 196, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+                border-color: rgba(7, 230, 196, 0.15) !important;
+            }
+
+            /* Ultra-compact Typography */
+            h1 {
+                font-size: 1.75rem !important;
+                margin-bottom: 5px !important;
+                line-height: 0.9 !important;
+                letter-spacing: -0.03em !important;
+                font-weight: 700 !important;
+            }
+
+            h2 {
+                font-size: 0.65rem !important;
+                margin-bottom: 7px !important;
+                padding-bottom: 5px !important;
+                margin-top: 0 !important;
+                border-bottom: 1px solid rgba(7, 230, 196, 0.2) !important;
+                color: #999 !important;
+                letter-spacing: 0.08em !important;
+            }
+
+            h3 {
+                font-size: 0.88rem !important;
+                margin-bottom: 2px !important;
+                line-height: 1.1 !important;
+                font-weight: 600 !important;
+            }
+
+            h4 {
+                font-size: 0.78rem !important;
+                margin-bottom: 4px !important;
+                font-weight: 500 !important;
+            }
+
+            h5 {
+                font-size: 0.64rem !important;
+                margin-top: 8px !important;
+                margin-bottom: 5px !important;
+                color: #aaa !important;
+            }
+
+            p, li {
+                font-size: 0.71rem !important;
+                margin-bottom: 2px !important;
+                line-height: 1.32 !important;
+                color: #d4d4d4 !important;
+            }
+
+            /* Tighter list styling */
+            ul {
+                padding-left: 14px !important;
+                margin-bottom: 6px !important;
+                margin-top: 4px !important;
+            }
+
+            li {
+                margin-bottom: 3px !important;
+            }
+
+            /* Premium role badge */
+            .role-badge {
+                padding: 3px 10px !important;
+                font-size: 0.7rem !important;
+                background: linear-gradient(135deg, rgba(7, 230, 196, 0.15), rgba(7, 230, 196, 0.08)) !important;
+                border: 1px solid rgba(7, 230, 196, 0.35) !important;
+                box-shadow:
+                    inset 0 1px 0 rgba(7, 230, 196, 0.2),
+                    0 2px 8px rgba(7, 230, 196, 0.15) !important;
+            }
+
+            /* Refined contact grid */
+            .contact-grid {
+                gap: 8px !important;
+                font-size: 0.66rem !important;
+            }
+
+            .contact-item {
+                opacity: 0.95 !important;
+            }
+
+            .contact-item span {
+                font-size: 0.84rem !important;
+            }
+
+            /* Premium skill pills with glassmorphism */
+            .skill-pill {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)) !important;
+                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                color: #d0d0d0 !important;
+                padding: 3px 8px !important;
+                font-size: 0.63rem !important;
+                border-radius: 5px !important;
+                box-shadow:
+                    inset 0 0.5px 0 rgba(255, 255, 255, 0.15),
+                    0 1px 3px rgba(0, 0, 0, 0.15) !important;
+                font-weight: 500 !important;
+            }
+
+            .skill-container {
+                gap: 4px !important;
+            }
+
+            /* Ultra-tight sidebar spacing */
+            .sidebar > div {
+                margin-top: 0 !important;
+                margin-bottom: 9px !important;
+            }
+
+            .sidebar > div:first-child {
+                margin-top: 0 !important;
+            }
+
+            .sidebar > div:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            /* Education section - compact */
+            .sidebar > div:last-child > div {
+                margin-bottom: 7px !important;
+            }
+
+            .sidebar > div:last-child > div:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            .sidebar > div:last-child > div > div:first-child {
+                font-size: 0.76rem !important;
+                font-weight: 600 !important;
+                color: #fff !important;
+            }
+
+            .sidebar > div:last-child > div > div:nth-child(2) {
+                font-size: 0.68rem !important;
+                color: #bbb !important;
+            }
+
+            /* Experience sections - ultra-tight */
+            main > section > div {
+                margin-bottom: 9px !important;
+            }
+
+            main > section > div:last-child {
+                margin-bottom: 0 !important;
+            }
+
+            /* Date badges styling */
+            main > section > div > div > span {
+                font-weight: 600 !important;
+                opacity: 0.95 !important;
+            }
+
+            /* Premium color palette */
+            h1, h3, strong {
+                color: #ffffff !important;
+            }
+
+            a {
+                color: #e8e8e8 !important;
+                text-decoration: none !important;
+                border-bottom: none !important;
+            }
+
+            h2 {
+                color: #999999 !important;
+            }
+
+            h4, .role-badge, .contact-item span, li::marker {
+                color: #07e6c4 !important;
+                -webkit-text-fill-color: #07e6c4 !important;
+            }
+
+            strong {
+                font-weight: 600 !important;
+                color: #f5f5f5 !important;
+            }
+
+            .download-btn { display: none !important; }
+
+            /* Single page enforcement */
+            html, body {
+                height: 297mm !important;
+                overflow: hidden !important;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .resume-wrapper { grid-template-columns: 1fr; margin: 80px 20px 40px 20px; }
+            .header { text-align: center; } 
+            .header-top { justify-content: center; }
+            .contact-grid { justify-content: center; }
+            .glass-panel { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="printBtn" class="download-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PDF
+    </button>
+
+    <div class="resume-wrapper">
+        <!-- HEADER -->
+        <header class="glass-panel header">
+            <div class="header-top">
+                <div>
+                    <h1>Asif Newaz</h1>
+                    <div class="role-badge">CSPO | AI Technical Product Manager</div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-item"><span>📧</span> <a href="mailto:asifnewazsameer@gmail.com">asifnewazsameer@gmail.com</a></div>
+                    <div class="contact-item"><span>📍</span> Dhaka/Remote (Open to KL)</div>
+                    <div class="contact-item"><span>📱</span> +880-1315595046</div>
+                    <div class="contact-item"><span>🔗</span> <a href="https://linkedin.com/in/asif-newaz" target="_blank">linkedin.com/in/asif-newaz</a></div>
+                </div>
+            </div>
+            <!-- SUMMARY -->
+            <p style="margin-top: 8px; max-width: 800px; font-size: 1.05rem; line-height: 1.5;">
+                <strong>Growth-minded</strong> Technical Product Manager with 6+ years in fintech and ML-driven products. Champion of <strong>customer-first innovation</strong>, ensuring alignment with business goals. Experienced in facilitating <strong>collaborative</strong> communication across Data Science and Engineering teams to define scope, manage timelines, and scale internal platform tools. Committed to building <strong>inclusive</strong>, high-performance technical cultures.
+            </p>
+        </header>
+
+        <!-- SIDEBAR -->
+        <aside class="glass-panel sidebar">
+            <div>
+                <h2>Technical Skills</h2>
+                <h5>Proficient</h5>
+                <div class="skill-container">
+                    <span class="skill-pill">SQL</span>
+                    <span class="skill-pill">Python (pandas)</span>
+                    <span class="skill-pill">JIRA</span>
+                    <span class="skill-pill">Figma</span>
+                    <span class="skill-pill">Metabase</span>
+                    <span class="skill-pill">REST APIs</span>
+                    <span class="skill-pill">Microservices</span>
+                    <span class="skill-pill">System Design</span>
+                </div>
+                
+                <h5>Familiar / Stack</h5>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; margin-top: -4px;">Used in proofs of concept and self-directed learning:</p>
+                <div class="skill-container">
+                    <span class="skill-pill">XGBoost</span>
+                    <span class="skill-pill">Prophet</span>
+                    <span class="skill-pill">RAG (pgvector)</span>
+                    <span class="skill-pill">LLM Toolchains</span>
+                    <span class="skill-pill">MLOps (MLflow)</span>
+                    <span class="skill-pill">Fairlearn</span>
+                    <span class="skill-pill">AWS (S3/Lambda)</span>
+                    <span class="skill-pill">Docker</span>
+                    <span class="skill-pill">dbt</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <h2>Core Strengths</h2>
+                <div class="skill-container">
+                    <!-- MAPPED TO VALUES -->
+                    <span class="skill-pill">Customer Obsession</span>
+                    <span class="skill-pill">Inclusive Leadership</span>
+                    <span class="skill-pill">Agile Learning</span>
+                    <span class="skill-pill">Innovation Strategy</span>
+                    <span class="skill-pill">Cross-team Comms</span>
+                    <span class="skill-pill">ML Governance</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <h2>Domain</h2>
+                <div class="skill-container">
+                    <span class="skill-pill">Fintech</span>
+                    <span class="skill-pill">PCI-DSS</span>
+                    <span class="skill-pill">KYC/AML</span>
+                    <span class="skill-pill">Fraud Scoring</span>
+                    <span class="skill-pill">E-commerce</span>
+                    <span class="skill-pill">Logistics</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <h2>Education</h2>
+                <div style="margin-bottom: 16px;">
+                    <div style="font-weight: 600; color: #fff; font-size: 1rem;">Maven</div>
+                    <div style="font-size: 0.9rem; color: var(--text-gray);">AI Product Management (Ongoing)</div>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <div style="font-weight: 600; color: #fff; font-size: 1rem;">Scrum Alliance</div>
+                    <div style="font-size: 0.9rem; color: var(--text-gray);">CSPO</div>
+                </div>
+                <div>
+                    <div style="font-weight: 600; color: #fff; font-size: 1rem;">North South Univ.</div>
+                    <div style="font-size: 0.9rem; color: var(--text-gray);">BBA, Marketing & Finance</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">CGPA 3.03</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="glass-panel main-content">
+            <section>
+                <h2 style="margin-top: 0;">Experience</h2>
+                
+                <div style="margin-bottom: 36px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                        <h3>Product Manager</h3>
+                        <span style="font-size: 0.9rem; color: var(--accent-teal); font-weight: 600;">04/2024 – Present</span>
+                    </div>
+                    <h4 style="margin-bottom: 16px;">Pathao Limited</h4>
+                    <ul>
+                        <li><strong>ML System Delivery:</strong> Product manager for Instapay, Advance, and an internal ML-plus-rules risk initiative (FraudChain). Worked across the ML product lifecycle with data scientists, MLOps engineers, and backend teams, managing delivery timelines and cross-team dependencies so ML-driven fraud and risk checks could run in real time and meet product SLOs.</li>
+                        <li><strong>Governance:</strong> Helped turn successful ML experiments into production features by contributing to MLOps governance practices (data documentation, model approvals, deployment and rollback steps) and making sure these governance tasks were part of the initial plan, not last-minute work.</li>
+                        <li><strong>Platform Strategy:</strong> Scaled internal adoption of ML and risk platform tools (for example, shared features and model outputs) by gathering feedback from developers and product teams, clarifying API and data requirements, and feeding these into platform enhancement backlogs to reduce integration friction.</li>
+                        <li><strong>Customer-first growth:</strong> Supported double-digit revenue growth and operational scaling (to more than 120,000 daily orders) through better routing, time-series forecasting (e.g., Prophet/ARIMA), and experiment-driven changes to onboarding and delivery flows that reduced drop-off by about 25% and improved active user retention.</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 36px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                        <h3>Regional Product Manager</h3>
+                        <span style="font-size: 0.9rem; color: var(--accent-teal); font-weight: 600;">11/2023 – 02/2024</span>
+                    </div>
+                    <h4 style="margin-bottom: 16px;">Daraz (Alibaba Group)</h4>
+                    <ul>
+                        <li><strong>Multi-region settlement logic:</strong> Managed Seller Finance and Settlement across five countries, translating regional tax and compliance rules into clear requirements for backend settlement logic and reporting.</li>
+                        <li><strong>Efficiency:</strong> Led more than ten initiatives that reduced operational cost and inefficiency by around 5% while improving payout transparency and seller experience.</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 36px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                        <h3>Product Manager</h3>
+                        <span style="font-size: 0.9rem; color: var(--accent-teal); font-weight: 600;">06/2021 – 10/2023</span>
+                    </div>
+                    <h4 style="margin-bottom: 16px;">ShareTrip & ST Pay</h4>
+                    <ul>
+                        <li><strong>Payments & wallet:</strong> Led product for a PCI-DSS compliant wallet handling $10M+ in annual transaction volume, coordinating encryption, tokenization, and compliance audits with engineering and security teams.</li>
+                        <li><strong>Risk & automation:</strong> Added velocity, device, and IP pattern checks to reduce fraud, and used Python-based automation to improve reconciliation and reduce manual effort.</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;">
+                        <h3>Business Analyst</h3>
+                        <span style="font-size: 0.9rem; color: var(--accent-teal); font-weight: 600;">05/2019 – 05/2021</span>
+                    </div>
+                    <h4 style="margin-bottom: 16px;">LightCastle Partners</h4>
+                    <ul>
+                        <li><strong>Data Modeling:</strong> Led Python modeling for 15+ clients (World Bank, BCG) covering market sizing, forecasting, and financial projections.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script at the very bottom to ensure DOM is ready -->
+    <script>
+        document.getElementById('printBtn').addEventListener('click', function() {
+            window.focus();
+            setTimeout(function() {
+                window.print();
+            }, 100);
+        });
+    </script>
+</body>
+</html>
